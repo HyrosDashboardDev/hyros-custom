@@ -1,6 +1,6 @@
 # Performance Report: view spec
 
-**id** `report` · **version** 0.1.2 · **tools** `/user-info`, `/leads`, `/ad-accounts`, `/attribution`, `/sources`
+**id** `report` · **version** 0.3.1 · **tools** `/user-info`, `/leads`, `/ad-accounts`, `/attribution`, `/sources`
 
 ## Purpose
 The HYROS Performance Report inside the dashboard: cost, attributed revenue,
@@ -192,7 +192,17 @@ Money as plain numbers in the account currency; derived metrics re-derived by
   HYROS) and is not sent.
 - Ad accounts: a panel with one checkbox per supported ad account, All / None,
   Apply. Default all. Kept for the life of the page, not stored.
-- Search (name, parent name, id), "Hide zero spend" (`cost > 0`).
+- Search (name, parent name, id), "Hide zero spend" (`cost > 0`). Hide zero
+  spend starts ticked (`HIDE_ZERO_DEFAULT`): rows with no spend stay out of
+  the table, the tiles and the totals until it is unticked. Kept for the life
+  of the page, not stored.
+- Stats: the button at the end of the scope bar (`.report-fold`, "Hide stats"
+  / "Show stats", `foldButtonHtml`) folds the stage away, so the scope bar
+  sits right over the table, and brings it back. The stage is still painted
+  and only hidden (`.report-app[data-folded]`). The choice is kept in
+  `localStorage` (`hyros-custom:report:fold`, `readFold` / `writeFold`, always
+  inside `try`), so a folded report opens folded on every later load. Default
+  shown.
 - Columns: the catalog grouped, searchable, `DEFAULT_KEYS` by default, the
   switched-off LTV metrics disabled, "Reset"; saved in `localStorage`
   (`hyros-custom:report:cols`) inside `try`.

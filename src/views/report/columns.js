@@ -46,6 +46,7 @@ export const DRILL_METRIC = {
 /* ---------------- columns ---------------- */
 
 export const COLS_KEY = 'hyros-custom:report:cols';
+export const FOLD_KEY = 'hyros-custom:report:fold';
 export const SELECTABLE = CATALOG.filter((c) => !c.off).length;
 
 const usableCol = (k) => CATALOG_BY_KEY.has(k) && !CATALOG_BY_KEY.get(k).off;
@@ -74,6 +75,25 @@ export function writeCols(cols, store) {
     else s.removeItem(COLS_KEY);
   } catch { /* partitioned frame or Safari: the choice lives until the page closes */ }
 }
+
+/** Whether the stage (the headline numbers and the chart) was folded away, as saved. `store` stands in for localStorage in tests. */
+export function readFold(store) {
+  try {
+    return (store || localStorage).getItem(FOLD_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** Save the fold, so a folded report opens folded on the next load; a blocked storage keeps it for this page only. */
+export function writeFold(folded, store) {
+  try {
+    (store || localStorage).setItem(FOLD_KEY, folded ? '1' : '0');
+  } catch { /* partitioned frame or Safari: the choice lives until the page closes */ }
+}
+
+/** "Hide zero spend" starts ticked: rows with no spend stay out of the table and its totals until it is unticked. */
+export const HIDE_ZERO_DEFAULT = true;
 
 /** Catalog entries for the keys, in order. */
 export const activeCols = (keys) => keys.map((k) => CATALOG_BY_KEY.get(k)).filter(Boolean);

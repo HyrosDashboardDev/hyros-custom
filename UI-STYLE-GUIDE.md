@@ -1,13 +1,15 @@
 # HYROS Custom Dashboard: UI Style and Design Guide
 
-The visual system for this dashboard. It is the HYROS **CL1** design
-language applied to the dashboard HYROS embeds in an iframe, one per
-account. It was rebuilt in Sep 2026 with Alex to match the dashboard and
-console graphics on hyros.com (the "app.hyros.com · dashboard" window over
-the `hyros-mcp` console). **This document is self-contained: never reference
-the Framer site or the hyros.com pages when working on this dashboard.**
-Everything needed (tokens, fonts, assets, component patterns, rules) is
-cited here and lives in this repo.
+The visual system for this dashboard. It is the look of the HYROS app (its
+dashboard, Reports and CRM pages) applied to the dashboard HYROS embeds in
+an iframe, one per account, so that moving between the app and the
+dashboard is never a change of style. It was first built in Sep 2026 on the
+hyros.com graphics and moved to the app's look in Nov 2026 with Alex
+(sizes, layout and behavior did not change: only the paint did). **This
+document is self-contained: never reference the Framer site, the hyros.com
+pages or the app's code when working on this dashboard.** Everything
+needed (tokens, fonts, assets, component patterns, rules) is cited here and
+lives in this repo.
 
 The single source of truth for every value below is
 [`styles.css`](./styles.css) at the repo root: its `:root` block defines all
@@ -20,43 +22,50 @@ any `src/**/*.js` or `src/views/**/style.css`. Keep it that way.
 
 ## 1. Principles
 
-1. **A white page, and one stage on it.** The dashboard runs inside HYROS,
+1. **A white page, and one frame on it.** The dashboard runs inside HYROS,
    which already frames it in a card, so it draws no ground and no outer box
    of its own: the page is the surface (`--surface`, white in the white
    theme, the HYROS dark grey in the dark one) from edge to edge, and the
    top bar and every view start on the page gutter (`--gut`, 20px). **A
-   view's headline numbers sit on ONE stage** (`.kpi-stage`): a lavender panel
-   with the brand zebra print, the tiles white and lifted on it (the
+   view's headline numbers sit in ONE frame** (`.kpi-stage`, still called
+   the stage): a white panel with a lavender outline, the tiles outlined
+   inside it, like the widgets of the HYROS app's dashboard (the
    Performance Report is the reference). Everything else sits straight on
    the page, and the table a view ends on runs from edge to edge
    (`.table-wrap.bleed`). Never wrap a view in a box and never paint a
    ground behind it: a box inside the HYROS card reads as a frame in a
-   frame, and a tinted ground as a dirty margin. The window (`.win`) with
+   frame, and a tinted ground as a dirty margin. Nothing on the page has a
+   shadow: an outline carries every edge. The window (`.win`) with
    its three-dot bar and centered mono address (`.winbar`) is for the gate
-   only, where it is the whole screen and sits on the cream `--bg`. The
-   theme is HYROS's choice, never the dashboard's: a view never forces one
-   or paints a surface outside the tokens. INK is reserved for the console,
-   the primary button and the totals bar that closes a table.
-2. **Purple marks what HYROS did.** Brand purple paints what HYROS attributed,
-   changed or selected: the attributed Revenue/ROAS columns (the lavender
-   band), the highlight KPI tile, the active tab, sorted headers, the link
-   of a text cell, the attribution-model label, focus rings. It never means
-   "good".
-3. **INK is the action.** The one primary action per screen
-   (`button.primary`) is an INK button, radius 7 (near black in the white
-   theme, near white in the dark one, like the HYROS primary button). In the working dashboard
+   only, where it is the whole screen and sits on the soft lavender `--bg`.
+   The theme is HYROS's choice, never the dashboard's: a view never forces
+   one or paints a surface outside the tokens.
+2. **The brand color marks where you are and what is HYROS's.** As text or
+   line (`--brand`) it paints the open tab, the current menu row and its
+   bar, a sorted header, the name of an attributed column, the label of the
+   highlight tile, the link of a text cell, the attribution-model label and
+   focus rings. As a fill it is the ONE main button (`--fill`) and a ticked
+   box. It never means "good", and a number is never set in it: figures
+   and cells are ink.
+3. **One main button, in the brand fill.** The one main action per screen
+   (`button.primary`) is the brand fill with white text, radius 7, like the
+   HYROS app's main button, in both themes. In the working dashboard
    that is Refresh in the topbar; on the connection gate, when it is the
    only thing on screen, it is "Try again". Everything else is a white
-   hairline button, including the Retry on a view's error card. Never two
-   INK buttons visible in the same context.
-4. **Labels mono, figures serif, the rest Inter.** Every label, header, pill,
-   badge and caption is Geist Mono 10.5px uppercase. Every big figure is
-   P22 Mackinac. Body and cells are Inter 12.5 to 14px.
+   button with a lavender line, including the Retry on a view's error
+   card. Never two filled buttons visible in the same context.
+4. **Two fonts: Inter for words and figures, Geist Mono for small data.**
+   Every label, column name, title and figure is Inter, in sentence case:
+   nothing is set in capitals. Geist Mono is for small data only: a count
+   beside a title, a date, an id, an address, the axis of a chart. Body
+   and cells are Inter 12.5 to 14px. There is no serif.
 5. **Status colors live in data only.** Green (`--good`) and terracotta
    (`--bad`) appear inside cells, pills and money tones, never on chrome,
    icons or buttons. **A table is ink by default**: a gain reads as ink and
    only a loss keeps its terracotta, so the exception is what the eye
-   finds. The green money tone is for a KPI figure.
+   finds. A headline figure follows the same rule (`cls: 'good'` reads as
+   ink, `'bad'` in terracotta). Green stays for a status inside data: a
+   pill, a money amount in the drawer, a verdict.
 6. **Sven sparingly.** The lavender pixel Sven appears in exactly two
    moments: the connection gate and loading states. Never decorate the
    working UI with him.
@@ -72,46 +81,45 @@ any `src/**/*.js` or `src/views/**/style.css`. Keep it that way.
 
 ## 2. Color tokens (`styles.css` `:root`)
 
-Two themes, the two themes HYROS has. **White** is `:root`, the default and
-the CL1 look. **Dark** is `:root[data-theme="dark"]`: grounds, borders and
-text follow the HYROS app's dark theme, and the accent keeps the brand hue,
-lifted so it reads on dark. Inside HYROS the page takes the theme its user
+Two themes, the two themes HYROS has. **White** is `:root`, the default.
+**Dark** is `:root[data-theme="dark"]`: grounds and text follow the HYROS
+app's dark theme, the lines and tints keep their lavender, and the accent
+is the brand hue lifted so it reads as text on dark, while the main button
+keeps the brand fill. Inside HYROS the page takes the theme its user
 has (`docs/PROTOCOL.md`); at its own url it starts white and the user can
 switch it with `.theme-toggle`. Only colors change between themes: sizes,
 radii and fonts are the same.
 
 | Token | White | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FAF9F5` | `#181818` | the ground of the gate (the sign-in screen) only; the dashboard itself is `--surface` |
-| `--surface` | `#FFFFFF` | `#1E1E1E` | the page, the chrome, cards, the tiles on a stage |
-| `--surface-2` | `#FCFBF8` | `#222222` | table header rows, notes, quiet cards, drawer head |
-| `--surface-3` | `#F6F5F0` | `#262626` | panel ground, hovers, bar tracks |
-| `--surface-4` | `#EDEBE3` | `#2E2E2E` | segmented-control tracks, window-bar dots |
-| `--lavbg` | `#EEEEFB` | `#24233F` | the stage, and the HYROS band: active tab, purple pills, attributed cells under the pointer |
-| `--lavbg-2` | `#F4F4FD` | `#1F1E33` | the HYROS band at rest: attributed table cells |
-| `--lav` | `#A5A4FA` | `#A5A4FA` | lavender data: share bars, chart bars, Sven; HYROS figures on the ink totals bar |
+| `--bg` | `#F6F6FE` | `#181818` | the ground of the gate (the sign-in screen) only; the dashboard itself is `--surface` |
+| `--surface` | `#FFFFFF` | `#1E1E1E` | the page, the chrome, cards, tiles, a table's head |
+| `--surface-2` | `#FAFAFF` | `#222229` | the faintest lavender: a row under the pointer, notes, quiet cards, drawer head |
+| `--surface-3` | `#F6F6FE` | `#262631` | soft lavender: hovers, bar tracks, the totals band of a table |
+| `--surface-4` | `#E2E1FA` | `#34344A` | one step deeper: the rail's track, window-bar dots |
+| `--track` / `--key` | `#F6F6FE` / `#FFFFFF` | `#17171C` / `#2B2B38` | the track of a segmented control, and the chosen chip on it |
+| `--lavbg` | `#EEEEFB` | `#2A2A40` | the lavender key: the open tab, the current menu row, the highlight tile, purple pills |
+| `--lav` | `#A5A4FA` | `#A5A4FA` | lavender data: share bars, chart bars, Sven |
 | `--bar-rest` | `rgba(165,164,250,.5)` | `rgba(165,164,250,.3)` | the pale part of a tile's meter |
-| `--term` / `--term-text` | `#1F1E1D` / `rgba(245,244,239,.86)` | `#101010` / `rgba(237,239,248,.86)` | the console, and the totals bar that closes a table |
-| `--term-bad` | `#EE786C` | `#EE786C` | a loss printed on the ink bar |
-| `--term-quiet` | `rgba(245,244,239,.43)` | `rgba(237,239,248,.43)` | a zero printed on the ink bar |
-| `--border` | `rgba(31,30,29,.11)` | `rgba(255,255,255,.10)` | every hairline |
-| `--border-2` | `rgba(31,30,29,.18)` | `rgba(255,255,255,.17)` | input/select borders |
-| `--rule` | `rgba(31,30,29,.06)` | `rgba(255,255,255,.06)` | row dividers: table rows, the cells of the stats strip |
-| `--chip-hover` | `rgba(255,255,255,.55)` | `rgba(255,255,255,.06)` | a segmented-control chip under the pointer |
-| `--count-fill` | `rgba(31,30,29,.06)` | `rgba(255,255,255,.08)` | the count inside a chip |
-| `--scrim` | `rgba(31,30,29,.32)` | `rgba(0,0,0,.55)` | behind the drawer |
-| `--ink` | `#1F1E1D` | `#EDEFF8` | text, the primary button, the console |
-| `--ink-2` | `#55534E` | `#B7B7B7` | secondary text |
-| `--ink-3` | `#8B8984` | `#8D8D8D` | mono labels, quiet text |
-| `--ink-hover` | `#000000` | `#FFFFFF` | the primary button under the pointer |
-| `--on-ink` | `#FFFFFF` | `#181818` | text on an INK fill (the primary button) |
-| `--on-brand` | `#FFFFFF` | `#181818` | text on a brand fill (the highlight tile on a stage) |
-| `--brand` | `#5150F6` | `#9796FB` | THE accent: what HYROS attributed, changed or selected |
-| `--brand-2` | `#403FD4` | `#B4B3FD` | purple hover |
-| `--brand-line` | `rgba(81,80,246,.3)` | `rgba(151,150,251,.35)` | the border of a lavender pill, badge or tile |
-| `--brand-line-2` | `rgba(81,80,246,.35)` | `rgba(151,150,251,.4)` | the border of a sale in the journey timeline |
-| `--brand-ring` | `rgba(81,80,246,.16)` | `rgba(151,150,251,.25)` | the focus ring of an input |
-| `--good` | `#1F8A5B` | `#5BC98C` | positive money and status, data only |
+| `--border` | `rgba(81,80,246,.16)` | `rgba(169,168,255,.14)` | every hairline: a lavender line, like the app's |
+| `--border-2` | `#D8D7F2` | `#34344A` | button, input and select borders; the line under a table's head and over its totals band |
+| `--rule` | `rgba(31,30,29,.09)` | `rgba(255,255,255,.07)` | row dividers, neutral: table rows, the cells of the stats strip |
+| `--chip-hover` | `rgba(255,255,255,.6)` | `rgba(255,255,255,.05)` | a segmented-control chip under the pointer |
+| `--count-fill` | `rgba(81,80,246,.09)` | `rgba(169,168,255,.12)` | the count inside a chip |
+| `--scrim` | `rgba(27,26,40,.34)` | `rgba(0,0,0,.56)` | behind the drawer |
+| `--ink` | `#1F1E1D` | `#EDEFF8` | text, figures, cells |
+| `--ink-2` | `#55534E` | `#B7B7B7` | secondary text, labels |
+| `--ink-3` | `#8B8984` | `#8D8D8D` | hints, column names, quiet text |
+| `--on-tint` | `#33326E` | `#CED0DD` | text on a lavender track: the chips of a chipset of places |
+| `--on-tint-quiet` | `#6564B8` | `#9897B5` | quiet text on lavender: the line under the highlight figure, a neutral pill |
+| `--brand` | `#5150F6` | `#A9A8FF` | THE accent as text or line: what is open, selected or HYROS's |
+| `--brand-2` | `#4544E0` | `#C4C3FF` | the same, under the pointer |
+| `--fill` / `--fill-hover` | `#5150F6` / `#4544E0` | `#5150F6` / `#6665F8` | the ONE main button, and the same under the pointer |
+| `--on-fill` | `#FFFFFF` | `#FFFFFF` | text on the main button |
+| `--brand-line` | `rgba(81,80,246,.3)` | `rgba(169,168,255,.3)` | the stronger lavender line: the frame of the headline numbers, a lavender pill, badge or tile, the chosen chip |
+| `--brand-line-2` | `rgba(81,80,246,.35)` | `rgba(169,168,255,.4)` | the border of a sale in the journey timeline |
+| `--brand-ring` | `rgba(81,80,246,.14)` | `rgba(169,168,255,.22)` | the focus ring of an input |
+| `--good` | `#1F8A5B` | `#5BC98C` | positive status, data only |
 | `--good-fill` / `--good-line` | `rgba(31,138,91,.07)` / `.3` | `rgba(91,201,140,.12)` / `.35` | the tint and border of a green pill |
 | `--bad` | `#B5533A` | `#EE786C` | negative money, status and errors, data only |
 | `--bad-fill` / `--bad-line` | `rgba(217,119,87,.16)` / `rgba(181,83,58,.3)` | `rgba(238,120,108,.14)` / `.35` | the tint and border behind bad pills and error notes |
@@ -127,22 +135,19 @@ hairlines are not part of this system.
 
 - `--r-btn: 7px` buttons, inputs, selects. `--r-tile: 10px` KPI tiles and
   notes. `--r-win: 12px` windows, cards, panels. `--r-stage: 14px` the
-  stage. `6px` for tabs, chips, badges and pills; `999px` only for
-  journey-step and multiplier pills.
+  stage. `6px` for chips, badges and pills; a tab has `8px` top corners;
+  `999px` only for journey-step and multiplier pills.
 - `--gut: 20px` (14px under 640px) is the page gutter: the top bar, every
   view and the first and last cell of an edge to edge table line up on it.
-- `--shadow-win: 0 2px 4px -2px rgba(31,30,29,.06), 0 34px 64px -38px
-  rgba(31,30,29,.42)` for the window (`.win`): the deep cast under the gate
-  card. `--shadow-tile: 0 1px 2px rgba(31,30,29,.05),
-  0 10px 22px -16px rgba(31,30,29,.28)` for what sits on a stage: a KPI
-  tile, the stats strip, a `.stage-card`.
-  `--shadow-card: 0 12px 34px -26px rgba(31,30,29,.35)` for cards and bare
-  table wraps. `--shadow-pop: 0 24px 50px -30px rgba(31,30,29,.4)` for
-  floating panels; the drawer carries its own left-cast shadow
-  (`--shadow-drawer`). In the dark theme a shadow barely shows, so cards and
-  chips have none and the hairline carries the edge.
-- Borders are always 1px hairlines (`--border`; `--border-2` on inputs);
-  row dividers use `--rule`.
+- **Nothing on the page has a shadow.** Tiles, cards, the stats strip and
+  a bare table wrap are outlined with `--border`; the frame of the
+  headline numbers with the stronger `--brand-line`. Shadows are for what
+  floats over the page only: `--shadow-win` for the window (`.win`), the
+  cast under the gate card; `--shadow-pop` for floating panels and the
+  info bubble; the drawer carries its own left-cast shadow
+  (`--shadow-drawer`).
+- Borders are always 1px hairlines (`--border`; `--border-2` on buttons
+  and inputs); row dividers use `--rule`.
 
 ## 4. Typography
 
@@ -151,25 +156,32 @@ Fonts are **self-hosted in this repo** under `assets/fonts/`:
 | File | Family | Weight | License note |
 |---|---|---|---|
 | `inter-regular.woff2`, `inter-medium.woff2`, `inter-semibold.woff2`, `inter-bold.woff2` | Inter | 400 / 500 / 600 / 700 | OFL (open) |
-| `mackinac-book.woff2` | P22 Mackinac | 400 (Book) | Licensed, Book weight ONLY: do not fake bold or italic, do not subset |
 | `geist-mono.woff2` | Geist Mono | 400 to 500 (variable) | OFL (from Google Fonts) |
 
-- `--sans` (Inter): body 14px (`letter-spacing: -0.005em`), table cells
-  13px (`table.dense` 12.5px), tabs and chips 12.5px, buttons 13.5px.
-  Weight 400; 500 for names, totals, the active tab or chip. Never 600+ in
-  the working UI.
-- `--mono` (Geist Mono): **every label**: KPI labels, table headers, pills,
-  badges, the window address, the kicker, section titles (`.section`),
-  drawer section titles, dates, counts, the attribution model, percentages
-  in bars. 10.5px uppercase with `.1em` tracking (`.pill` 10px / `.06em`;
-  the window address 11px, not uppercase). Mono is also the console voice
-  (`--term` + `--term-text`).
-- `--serif` (P22 Mackinac Book): **figures and titles only**: `.kpi-value`
-  (23px), the strip figure `.stat b` (17px), `.fpanel h3` (19px), the gate
-  headline (30px), and a view's own stat figures (17 to 19px, in the
-  view's `style.css`). Regular weight,
-  `-0.012em` tracking. Never the serif in running text, buttons or table
-  cells.
+Two families, the HYROS app's two. There is no serif.
+
+- `--sans` (Inter): **every word and every figure.** Body 14px
+  (`letter-spacing: -0.005em`), table cells 13px (`table.dense` 12.5px),
+  tabs 13px, chips 12.5px, buttons 13.5px. Labels (KPI labels, panel
+  labels, `.k`) 12.5px at 500 in `--ink-2`; column names 12.5px at 500 in
+  `--ink-3`; small tags (pills, badges) 10.5px at 500. Figures at 600:
+  `.kpi-value` 22px, the strip figure `.stat b` 17px, a view's own stat
+  figures 16 to 17px; titles at 600: `h2.section` 13.5px, `.fpanel h3`
+  17px, the gate headline 26px. Weight 400 for running text, 500 for
+  names and labels, 600 for figures, titles, totals and what is open or
+  chosen (the open tab, the chosen chip, the current menu row, a sorted
+  header). Never 700 in the working UI.
+- `--mono` (Geist Mono): **small data only**: the count beside a title
+  (`.rowcount`), the count of columns on the rail, chip counts, dates and
+  amounts in the drawer, click paths, the axis text of a chart, the window
+  address, a path or a piece of code inside a sentence (`code`). 10 to 12px, never in capitals, never for a word that is a
+  label or a title.
+- **Sentence case everywhere.** No rule sets `text-transform: uppercase`.
+  A value the API sends in capitals prints as it comes.
+- **Line heights in px where a font was swapped.** Labels (14px), column
+  names (14px), `.kpi-value` (24.15px) and `.stat b` (18.7px) carry a px
+  line height so every box keeps the size it had; keep them when you
+  touch those rules.
 - All numeric surfaces set `font-variant-numeric: tabular-nums`.
 
 ## 5. Brand assets (`assets/brand/`)
@@ -180,7 +192,6 @@ Fonts are **self-hosted in this repo** under `assets/fonts/`:
 | `hyros-mark-blue.svg` | The pixel mark alone | Favicon, and the logo of the minimized menu (`.side-mark`, the same mask). |
 | `sven-lavender.svg` | Sven, the 13x15 pixel grid in lavender, `shape-rendering: crispEdges` | Gate (`.gate-sven`, 78px) and loading states (`.sven-load`, 52px, gentle 1.8s bob, off under reduced motion). Nowhere else. |
 | `sven-blue.png` | Legacy 28x32 blue Sven | Not referenced; kept only so the brand set is complete. |
-| `zebra-print.svg` | The brand zebra print: the 17 stripes, opaque, on no ground | The stage only (`.kpi-stage::before`), as a CSS mask over `--brand`. Its own fill is never shown, so it follows the theme. |
 
 Pixel art rule: Sven is a fixed grid. Render the SVG, never smooth-scale a
 raster, never add badges, shadows or recolouring outside the brand
@@ -195,24 +206,24 @@ colourways (lavender here).
   the Performance Report is the full reference
   (`src/views/report/style.css`, `.report-app`).
 - **Stage** `.kpi-stage` (not `.stage`, which is the lead-stage pill): the
-  lavender panel (`--lavbg`, radius 14, no border, no shadow) with the
-  brand zebra print over it. The print is
-  `assets/brand/zebra-print.svg` used as a mask over `--brand` at 7%, so it
-  follows the theme; never paint it as an image with its own colors. On a
-  stage the tiles and the stats strip are white (`--surface`) with
-  `--shadow-tile` and no border, the date range line reads `--ink-2`, and a
-  picture that belongs with the numbers (the report's bars) rides in a
-  `.stage-card` (the same white card, radius 10). **One stage per view**,
-  for the numbers only: no controls, no tables and no long text on it, and
-  a view without headline numbers has none.
+  frame of a view's headline numbers. A white panel (`--surface`, radius
+  14) with a lavender outline (`--brand-line`, drawn inside the box so the
+  frame takes no room of its own): no fill, no print, no shadow. The
+  tiles and the stats strip inside it are white with a hairline
+  (`--border`), the date range line reads `--ink-2`, and a picture that
+  belongs with the numbers (the report's bars) rides in a `.stage-card`
+  (the same outlined card, radius 10). **One stage per view**, for the
+  numbers only: no controls, no tables and no long text in it, and a view
+  without headline numbers has none.
 - **Window** `.win`: white, hairline, radius 12, `--shadow-win`. For the
   gate card only, and the only place with the bar (`.winbar`): three 9px
-  cream2 dots left, the address centered in mono 11px (`app.hyros.com ·
+  lavender dots left, the address centered in mono 11px (`app.hyros.com ·
   custom dashboard`). Never put a window or the dots bar on a view: inside
   the real app it is a frame in a frame.
 - **Menu** `.side`: the column on the left. White and flush, ONE hairline
-  on its right: no fill, no shadow, no print, so the stage stays the only
-  panel on the page. 228px wide, 64px minimized (`data-side="min"` on the
+  on its right: no fill, no shadow. It is white on purpose: inside HYROS
+  it stands right beside the app's own lavender menu and must never read
+  as a second copy of it. 228px wide, 64px minimized (`data-side="min"` on the
   root, remembered in `localStorage`, read in `index.html` before the first
   paint). From the top: the logo in a 52px row (`.side-head`) whose hairline
   meets the top bar's in one corner; the sections (`.side-nav`), one today:
@@ -221,8 +232,10 @@ colourways (lavender here).
   `https://app.hyros.com/custom`), a hairline (`.side-rule`), then Add
   Feature with its plus in a hairline square on the right (`.side-plus`).
   A row is a `.side-item`: 38px, radius 8, Inter 500 13.5px in `--ink-2`,
-  an 18px line icon; the current one wears the lavender pill of the active
-  tab. Minimized, the logo is the pixel mark alone and every row is its
+  an 18px line icon in `--ink-3`; the current one is flat on the lavender
+  key (`--lavbg`) with its name and icon in the brand color at 600 and a
+  3px bar on the column's edge (`.side-item.active::before`), the app's
+  pattern for a list beside its menu: no lifted row, no shadow. Minimized, the logo is the pixel mark alone and every row is its
   icon alone with its name as the tooltip. The round handle on the edge
   (`.side-handle`, 22px, on the corner where the two hairlines meet)
   toggles it. Under 640px the menu lies down as one row of icons above the
@@ -234,40 +247,53 @@ colourways (lavender here).
   link rules can never repaint a row; keep it if you touch them.
 - **Topbar** `.topbar`: ONE 52px white bar over the view, hairline bottom:
   the tabs (`.tabs`), a `.spacer`, the account email (`.acct`, `--ink-2`,
-  12.5px) and the INK Refresh. The logo lives in the menu, not here. The
+  12.5px) and the filled Refresh. The logo lives in the menu, not here. The
   stylesheet also carries the topbar meta
   line for a shell that shows more context: account meta in 12.5px with
-  quiet dot separators (`.meta`) and the attribution model as a purple mono
-  label with a 6px purple dot (`.meta-pill`, "Model · ..."); the topbar does
+  quiet dot separators (`.meta`) and the attribution model as a small
+  label in the brand color with a 6px dot (`.meta-pill`, "Model · ..."); the topbar does
   not render them today.
 - **Tabs (views)** `.tabs .tab`: the views of the dashboard, first in the topbar (a row of
-  its own under 640px): 12.5px items, radius 6; the
-  active one is a lavender pill in purple 500. Selectors keep
+  its own under 640px). Tabs are places, not buttons: they stand on the
+  top bar's line (38px tall, 8px top corners, Inter 500 13px in
+  `--ink-2`), and the open one is the lavender key (`--lavbg`) with its
+  name at 600 and a 2px line in the brand color. Under the pointer a tab
+  is `--surface-3` over a `--border-2` line. Selectors keep
   `.tabs button.tab` specificity so the generic button hover can never
   repaint a tab; keep it if you touch them. The shell builds the tabs from
   `src/views/registry.js` (`VIEWS.md`).
-- **Section title** `h2.section`: a mono label above a block of the view,
-  with an optional `.rowcount` beside it (mono, not uppercase).
+- **Section title** `h2.section`: a small title (Inter 600 13.5px, ink) above a block of the view,
+  with an optional `.rowcount` beside it (a quiet mono count).
 - **Theme switch** `.theme-toggle`: a 34px hairline icon button, the HYROS
   moon in the white theme and sun in the dark one, `--ink-2` turning `--ink`
   on hover. Left of Refresh in the topbar and in the top right corner of the
   gate (`.gate-theme`). Shown only at the dashboard's own url; inside HYROS
-  it stays hidden because the theme is HYROS's. Never an INK button.
-- **Segmented control** `.chipset` / `.chip`: a cream2 track (radius 8,
-  padding 3) with 12.5px chips; the active chip (`.chip.active`) is a white
-  card with INK text and a 1px shadow. Chip counts (`.chip-count`) are mono
-  and turn lavender/purple on the active chip.
-- **Buttons**: white, hairline, radius 7, 13.5px 400; hover `--surface-2`.
-  `button.primary` is INK with white text (principle 3). `button.linkish` is
-  a text-only button.
-- **Inputs and selects**: white, `--border-2`, radius 7; focus = purple
-  border + `rgba(81,80,246,.16)` ring. The search inside `.controls` flexes
+  it stays hidden because the theme is HYROS's. Never the filled button.
+- **Segmented control** `.chipset` / `.chip`: a soft lavender track
+  (`--track`, a hairline inside, radius 8, padding 3) with 12.5px chips;
+  the chosen chip (`.chip.active`) is a white key (`--key`) with ink text
+  at 600 and a 1px lavender ring (`--brand-line`). A chipset of PLACES
+  carries `role="tablist"` (the levels of the report, the tabs inside the
+  CRM): its chips read in `--on-tint` and the chosen one in the brand
+  color. A chipset of choices (a date range, a set of accounts) stays
+  neutral. Chip counts (`.chip-count`) are mono and turn lavender/purple
+  on the active chip.
+- **Buttons**: white, a `--border-2` line, radius 7, 13.5px 400 (500 in a
+  row of controls); hover `--surface-3`. `button.primary` is the brand
+  fill (`--fill`) with white text at 600 (principle 3). `button.linkish`
+  is a text-only button.
+- **Inputs and selects**: white, `--border-2`, radius 7; focus = a brand
+  border + the `--brand-ring` ring. The search inside `.controls` flexes
   `1 1 150px` between 130 and 250px so the row never wraps at desktop
   width.
-- **KPI tiles** `.kpi`: hairline, radius 10, mono label (`.kpi-label`),
-  23px serif figure (`.kpi-value`), mono context line (`.kpi-sub`). Tiles
-  belong on the stage, where they are white with `--shadow-tile` and no
-  border. Tiles share their row evenly up to 300px each, so three tiles
+- **KPI tiles** `.kpi`: white, hairline, radius 10, no shadow: a label
+  (`.kpi-label`, Inter 500 12.5px), a 22px Inter 600 figure (`.kpi-value`;
+  `kpis()` adds `.lg`, 19px, from 11 characters and `.xl`, 17px, from 13,
+  and every figure steps down once more when the tile's content box is
+  under 134px, so a six-figure money value never leaves its tile; each
+  step keeps its own line box in px) and a quiet context line
+  (`.kpi-sub`, 12px). Tiles belong in the stage.
+  Tiles share their row evenly up to 300px each, so three tiles
   and eight both look placed.
   **A figure never stands alone**: give every tile a `sub`, context the
   view already holds (a share, a rate, a unit cost: "21% of revenue",
@@ -275,14 +301,15 @@ colourways (lavender here).
   the sub line: the whole bar is the figure, the pale part (`--bar-rest`)
   the share the line names; the report uses it for what the platforms
   reported inside what HYROS attributed.
-  `.kpi.hy` is the highlight tile: on the stage the solid brand block
-  (`--brand`, text and meter in `--on-brand`, the pale part of the meter
-  `--lav`); off a stage it falls back to lavender with a purple figure. It
+  `.kpi.hy` is the highlight tile: the lavender key (`--lavbg`, a
+  `--brand-line` border) with its label in the brand color at 600. Its
+  figure stays ink and its context line reads `--on-tint-quiet`. It
   is the HYROS-attributed Revenue KPI, **one per screen**; a view asks for it with
-  `cls: 'hy'` on that item of `ctx.kpis`. Money tones wear `.good`/`.bad` on
-  the figure (`cls: 'good'` or `'bad'` puts them on `.kpi-value`).
-  The date range prints ONCE above the tiles as `.kpi-range`, behind a 6px
-  purple dot.
+  `cls: 'hy'` on that item of `ctx.kpis`. A money tone goes on the figure
+  with `cls: 'good'` or `'bad'`: a gain reads as ink, a loss in
+  terracotta.
+  The date range prints ONCE above the tiles as `.kpi-range`, in plain
+  words behind a 6px purple dot.
 - **Info bubble** `.info-btn` / `.info-pop` (`src/ui/info.js`): where an
   explainer goes. A sentence the reader needs once is not printed on the
   screen; it sits behind a small round "i" (14px drawn, 22px to press,
@@ -300,7 +327,7 @@ colourways (lavender here).
   right: that is a `.note`.
 - **Stats strip** `.stats` / `.stat`: the counts that support the headline
   figures (sales, leads, calls, clicks) in ONE hairline strip under the
-  tiles: mono label, 17px serif figure, the sub line at the right end of
+  tiles: a label, a 17px Inter 600 figure, the sub line at the right end of
   its cell. Four cells in a row, two under 1180px. A view asks for it with
   `minor: true` on those items of `ctx.kpis`. At most four headline tiles
   per view; the rest are minor.
@@ -308,9 +335,9 @@ colourways (lavender here).
   scrolls sideways. The dashboard draws its own bar and switches the
   browser's sideways bar off, so it looks the same on every computer. It
   sits in a lane of its own under the table, never glued to the totals
-  bar: 16px of air, then an 8px rounded bar (`--lav` on a `--surface-4`
-  track, `--brand` under the pointer and while dragged) from gutter to
-  gutter, and on the right a mono count of the columns that are whole on
+  band: 16px of air, then an 8px rounded bar (the brand color at half
+  strength on a `--surface-4` track, stronger under the pointer and while
+  dragged) from gutter to gutter, and on the right a mono count of the columns that are whole on
   screen ("13 of 17 columns"). The whole 28px track is the target: drag
   the bar, press anywhere on the track to bring the bar there, or focus
   it and use the arrow keys, Page Up, Page Down, Home and End. While its
@@ -326,11 +353,12 @@ colourways (lavender here).
   and below, no side borders, no radius and no shadow, and its first and
   last cells keep the gutter so the text lines up with the page. A small
   table in the middle of a view stays a plain `.table-wrap` card. White;
-  sticky header row on `--surface-2` in mono uppercase;
+  a sticky white header row of plain column names (Inter 500 12.5px in
+  `--ink-3`) over a `--border-2` line;
   `--rule` dividers; 13px cells, `10px 14px` padding; sticky first column.
   Text columns are `th.txt`/`td.txt`
   (left aligned; numbers stay right aligned). Sorted headers wear `.sorted`
-  with an `.arrow`. Row hover `--surface-2` (first column `--surface-3`).
+  with an `.arrow` (brand color, 600). Row hover `--surface-2`.
   **Ink by default**: a cell is ink unless its color says something. A
   gain (`td.good`) reads as ink, a loss (`td.bad`) keeps the terracotta. A
   zero or missing value wears `td.zero` and steps back to `--ink-3`. The
@@ -340,57 +368,58 @@ colourways (lavender here).
   numeric cell) is ink with a dotted `--border-2` rule and turns purple
   under the pointer; a name or an email that opens detail (a `td.txt`)
   stays purple.
-  **The totals bar**: `tfoot` is a sticky INK bar (`--term`, text
-  `--term-text`, weight 500) that closes the table the way the console
-  closes the site's window; its HYROS figures are `--lav`, a loss
-  `--term-bad`.
-  **The HYROS band**: the attributed columns of the Report view
-  (`totalRevenue`, `revenue`, `roas`; `docs/RECIPES.md` "Report") render
-  `td.hy` purple on `#F4F4FD` (lavender on hover) under a purple `th.hy`
-  on lavender, so the band runs from the header down. That is the
-  HYROS-column signature. No zebra striping.
+  **The totals band**: `tfoot` is a sticky soft lavender band
+  (`--surface-3`, ink text at 600, a `--border-2` line over it) that
+  closes the table, as in the HYROS app's reports. A loss on it is
+  `--bad`, a zero `--ink-3`.
+  **What HYROS attributed**: the attributed columns of the Report view
+  (`totalRevenue`, `revenue`, `roas`; `docs/RECIPES.md` "Report") carry
+  `th.hy` and `td.hy`. Only the column's NAME shows it, in the brand
+  color; its cells are ink like every other cell. No colored band runs
+  down the table, and no zebra striping.
   The CRM view runs one step denser: `table.dense` (12.5px cells, `8px 9px`
   padding, 9.5px pills).
-- **Pills** `.pill`: mono 10px, hairline, radius 6, `--surface-2`. Status
+- **Pills** `.pill`: Inter 500 10.5px in `--on-tint-quiet`, hairline, radius 6, `--surface-2`. Status
   tints: `.pill.stage`/`.pill.ok` green, `.pill.warn` amber, `.pill.bad`
   terracotta, `.pill.fb` and `.pill.hy` lavender/purple. The CRM table and
   the drawer use the SAME tints.
-- **Badges** `.badge`: mono with a status dot in the text color;
+- **Badges** `.badge`: a small Inter label with a status dot in the text color;
   `.badge.live` is lavender/purple with a solid dot.
 - **Notes** `.note`: the quiet card (`--surface-2`, hairline, radius 10,
   13px). `.note.err` is the terracotta tint. A failing call inside a view
   becomes a `.note.err`, never a blank view.
-- **Empty and loading**: `.empty` is the centered mono line for "nothing
+- **Empty and loading**: `.empty` is the centered quiet line for "nothing
   here"; the shell's loading state is `.empty` with `.sven-load` above
   "Loading…".
 - **Share bars** `.fshare` (`.fshare-head`, `.fshare-bar`): lavender
-  (`--lav`) fills on `--surface-3` tracks; figures inside bars in mono INK;
+  (`--lav`) fills on `--surface-3` tracks; figures inside bars in mono ink;
   share percentages mono purple (`.fshare-head b`). Journey steps, when a
   view draws them, are white hairline stadiums with the last one
   lavender/purple; rank and multiplier pills are lavender/purple mono pills.
   Those live in the view's own `style.css`, prefixed with its id.
 - **Charts**: one picture per view, drawn from data the view already
   loaded. The report's bars (`.report-chart`): one lavender bar per row in
-  the table's order for what HYROS attributed, an INK mark across it at
-  what the platform reported, a mono title and a two-item legend, no axis
+  the table's order for what HYROS attributed, an ink mark across it at
+  what the platform reported, a small title and a two-item legend, no axis
   text; a bar turns purple under the pointer and never grows wider than
-  72px. Lavender is the data, INK is the comparison. The Scale view's
-  chart (`docs/RECIPES.md` "Scale") is an INK
+  72px. Lavender is the data, ink is the comparison. The Scale view's
+  chart (`docs/RECIPES.md` "Scale") is an ink
   average line, a dashed purple marginal line, a terracotta dotted ceiling
   and a green saturation line, with mono axis text. Paint SVG strokes from
   the view's `style.css` with tokens; never write a color into SVG markup.
 - **Drawer** (`.drawer-scrim`, `.drawer`, `.drawer-head`, `.drawer-body`,
   `.drawer-section`): a right sheet `min(460px, 94vw)`, `--surface-2` head
-  with a mono subtitle (`.drawer-subtitle`), 32px square icon buttons
-  (`.drawer-head button`), scrim `rgba(31,30,29,.32)`; timeline icons
+  with a quiet subtitle (`.drawer-subtitle`), 32px square icon buttons
+  (`.drawer-head button`), scrim `--scrim`; timeline icons
   (`.tl-icon`) in `--surface-2` circles (sales, `.tl-sale`: lavender/purple);
   click paths (`.click-page`) in mono.
-- **Gate** `.gate` / `.gate-card`: the one screen on the cream `--bg`, a centered 420px window
-  (`app.hyros.com · custom dashboard`): Sven (`.gate-sven`), a purple mono
-  kicker (`.gate-kick`), a 30px serif headline (a `<b>` inside it turns
-  purple), the explanation text, and the INK "Try again" when the
-  connection failed. Outside HYROS, when the sign-in failed or the session
-  ended, the same gate says "Sign in with HYROS", with a button of that name.
+- **Gate** `.gate` / `.gate-card`: the one screen on the soft lavender `--bg`, a centered 420px window
+  (`app.hyros.com · custom dashboard`): Sven (`.gate-sven`), a small
+  kicker in the brand color (`.gate-kick`), a 26px Inter 600 headline (a
+  `<b>` inside it turns purple), the explanation text, and the filled
+  "Try again" when the connection failed. Outside HYROS, when the sign-in
+  failed or the session ended, the same gate says "Sign in with HYROS",
+  with a button of that name.
 
 ## 7. The feel layer (micro-interactions)
 
@@ -417,15 +446,17 @@ colourways (lavender here).
 ## 8. Do / never
 
 **Do**: add new colors as `:root` tokens in `styles.css`; build tints with
-rgba on the tokens; keep one INK action per screen; keep every label mono;
-keep tables dense; prefix a view's own classes with the view id and keep
+rgba on the tokens; keep one filled button per screen; keep every word in
+Inter and in sentence case; keep tables dense; prefix a view's own classes with the view id and keep
 them in the view's `style.css`; test at 1440x900 (primary): the dashboard is
 a desktop tool that also has to survive a narrow iframe (the 640px rules).
 
 **Never**: a color in only one of the two theme blocks; a view that forces
 a theme; pink or a rainbow hairline;
-purple to mean "good"; green or terracotta on chrome; the serif below 17px
-or in running text; Inter above 500 weight;
+purple to mean "good" or as the color of a number; green or terracotta on
+chrome; a serif; capitals set by a rule; the mono for a word; a shadow on
+a tile, a card or a table; a colored band down a table's columns; Inter
+above 600 weight;
 new hex literals in `src/` or inline styles; zebra striping; Sven beyond
 the gate and loading; smooth-scaled pixel art; motion without a
 reduced-motion opt-out.

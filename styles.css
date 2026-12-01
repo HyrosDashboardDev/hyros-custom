@@ -24,11 +24,6 @@
   font-weight: 700; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: "P22 Mackinac";
-  src: url("assets/fonts/mackinac-book.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
   /* Geist Mono (OFL): one variable file covers 400 and 500 */
   font-family: "Geist Mono";
   src: url("assets/fonts/geist-mono.woff2") format("woff2");
@@ -38,37 +33,40 @@
 :root {
   color-scheme: light;
 
-  /* grounds (hyros.com CL1 tokens) */
-  --bg:        #FAF9F5;  /* warm cream: the ground of the sign-in screen only. The dashboard itself is white (--surface) */
-  --surface:   #FFFFFF;  /* windows, cards, the chrome */
-  --surface-2: #FCFBF8;  /* tiles, header rows, quiet cards */
-  --surface-3: #F6F5F0;  /* panel ground, hovers */
-  --surface-4: #EDEBE3;  /* cream2: segmented-control tracks, soft buttons, pressed */
-  --lavbg:     #EEEEFB;  /* the HYROS band: attributed columns, the active tab, highlight tile */
-  --lavbg-2:   #F4F4FD;  /* the HYROS band at rest: attributed table cells */
+  /* grounds: the HYROS app's look (a white page, lavender lines and tints) */
+  --bg:        #F6F6FE;  /* soft lavender: the ground of the sign-in screen only. The dashboard itself is white (--surface) */
+  --surface:   #FFFFFF;  /* the page, the chrome, cards, tiles */
+  --surface-2: #FAFAFF;  /* the faintest lavender: a row under the pointer, notes, quiet cards */
+  --surface-3: #F6F6FE;  /* soft lavender: hovers, the totals band of a table */
+  --surface-4: #E2E1FA;  /* one step deeper: the rail's track, the dots of the window bar */
+  --track:     #F6F6FE;  /* the track of a segmented control */
+  --key:       #FFFFFF;  /* the chosen chip on that track */
+  --lavbg:     #EEEEFB;  /* the lavender key: the open tab, the current menu row, the highlight tile, purple pills */
   --lav:       #A5A4FA;  /* lavender data: bars, sparkline fills, Sven */
   --bar-rest:  rgba(165,164,250,.5);  /* the pale part of a meter */
-  --border:    rgba(31,30,29,.11);  /* every hairline */
-  --border-2:  rgba(31,30,29,.18);  /* control borders */
-  --rule:      rgba(31,30,29,.06);  /* row dividers inside a window */
-  --chip-hover: rgba(255,255,255,.55);  /* a segmented-control chip under the pointer */
-  --count-fill: rgba(31,30,29,.06);     /* the count inside a chip */
-  --scrim:     rgba(31,30,29,.32);      /* behind the drawer */
+  --border:    rgba(81,80,246,.16);   /* every hairline: a lavender line, like the app's */
+  --border-2:  #D8D7F2;  /* control borders, the line under a table's head */
+  --rule:      rgba(31,30,29,.09);    /* row dividers inside a table: neutral */
+  --chip-hover: rgba(255,255,255,.6); /* a segmented-control chip under the pointer */
+  --count-fill: rgba(81,80,246,.09);  /* the count inside a chip */
+  --scrim:     rgba(27,26,40,.34);    /* behind the drawer */
 
   /* ink + text */
   --ink:       #1F1E1D;
-  --ink-2:     #55534E;  /* secondary text, ledes */
-  --ink-3:     #8B8984;  /* mono labels, quiet text */
-  --ink-hover: #000000;  /* the primary button under the pointer */
-  --on-ink:    #FFFFFF;  /* text on an ink fill (the primary button) */
-  --on-brand:  #FFFFFF;  /* text on a brand fill (the highlight tile on a stage) */
+  --ink-2:     #55534E;  /* secondary text, labels */
+  --ink-3:     #8B8984;  /* hints, column names, quiet text */
+  --on-tint:   #33326E;  /* text on a lavender track: the levels of a report */
+  --on-tint-quiet: #6564B8;  /* quiet text on lavender: the line under the highlight figure, a neutral pill */
 
   /* THE accent */
-  --brand:     #5150F6;  /* what HYROS attributed / changed / selected */
-  --brand-2:   #403FD4;  /* purple hover */
-  --brand-line: rgba(81,80,246,.3);    /* the border of a lavender pill, badge or tile */
+  --brand:     #5150F6;  /* the brand color as text or line: what is open, selected or HYROS's */
+  --brand-2:   #4544E0;  /* the same, under the pointer */
+  --fill:      #5150F6;  /* the ONE main button of a screen */
+  --fill-hover: #4544E0; /* the main button under the pointer */
+  --on-fill:   #FFFFFF;  /* text on the main button */
+  --brand-line: rgba(81,80,246,.3);    /* the stronger lavender line: the frame of the headline numbers, a lavender pill or tile, the chosen chip */
   --brand-line-2: rgba(81,80,246,.35); /* the border of a sale in the journey timeline */
-  --brand-ring: rgba(81,80,246,.16);   /* the focus ring of an input */
+  --brand-ring: rgba(81,80,246,.14);   /* the focus ring of an input */
 
   /* status: data cells only, never decoration */
   --good:      #1F8A5B;
@@ -81,64 +79,58 @@
   --warn-fill: rgba(176,120,30,.14);
   --warn-line: rgba(176,120,30,.3);
 
-  /* the console, and the totals bar that closes a table */
-  --term:      #1F1E1D;
-  --term-text: rgba(245,244,239,.86);
-  --term-bad:  #EE786C;  /* a loss printed on the ink bar */
-  --term-quiet: rgba(245,244,239,.43);  /* a zero printed on the ink bar */
-
   --r-btn:   7px;   /* buttons, inputs, selects */
   --r-tile:  10px;  /* KPI tiles, notes */
   --r-win:   12px;  /* windows, cards, panels */
   --r-stage: 14px;  /* the stage */
   --gut:     20px;  /* the page gutter: the top bar and every view start and end on it */
   --radius:  var(--r-win);
-  --shadow-card: 0 12px 34px -26px rgba(31,30,29,.35);
-  --shadow-win:  0 2px 4px -2px rgba(31,30,29,.06), 0 34px 64px -38px rgba(31,30,29,.42);
-  --shadow-tile: 0 1px 2px rgba(31,30,29,.05), 0 10px 22px -16px rgba(31,30,29,.28);  /* a KPI tile on the page ground */
+  --shadow-win:  0 2px 4px -2px rgba(31,30,29,.06), 0 34px 64px -40px rgba(81,80,246,.5);
   --shadow-pop:  0 24px 50px -30px rgba(31,30,29,.4);
-  --shadow-chip: 0 1px 2px rgba(31,30,29,.08);
   --shadow-drawer: -24px 0 60px -18px rgba(31,30,29,.28);
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --serif: "P22 Mackinac", Georgia, serif;
 }
 
 /* The dark theme: HYROS posts it when its user is on the dark theme
-   (src/core/theme.js sets data-theme). Grounds, borders and text follow the
-   HYROS app; the accent keeps the brand hue, lifted so it reads on dark. Only
-   colors change: sizes, radii and fonts are the same in both themes. */
+   (src/core/theme.js sets data-theme). Grounds and text follow the HYROS app;
+   the lines and tints keep their lavender, and the accent is the brand hue
+   lifted so it reads as text on dark, while the main button keeps the brand
+   fill. Only colors change: sizes, radii and fonts are the same in both themes. */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
   --bg:        #181818;
   --surface:   #1E1E1E;
-  --surface-2: #222222;
-  --surface-3: #262626;
-  --surface-4: #2E2E2E;
-  --lavbg:     #24233F;
-  --lavbg-2:   #1F1E33;
+  --surface-2: #222229;
+  --surface-3: #262631;
+  --surface-4: #34344A;
+  --track:     #17171C;
+  --key:       #2B2B38;
+  --lavbg:     #2A2A40;
   --lav:       #A5A4FA;
   --bar-rest:  rgba(165,164,250,.3);
-  --border:    rgba(255,255,255,.10);
-  --border-2:  rgba(255,255,255,.17);
-  --rule:      rgba(255,255,255,.06);
-  --chip-hover: rgba(255,255,255,.06);
-  --count-fill: rgba(255,255,255,.08);
-  --scrim:     rgba(0,0,0,.55);
+  --border:    rgba(169,168,255,.14);
+  --border-2:  #34344A;
+  --rule:      rgba(255,255,255,.07);
+  --chip-hover: rgba(255,255,255,.05);
+  --count-fill: rgba(169,168,255,.12);
+  --scrim:     rgba(0,0,0,.56);
 
   --ink:       #EDEFF8;
   --ink-2:     #B7B7B7;
   --ink-3:     #8D8D8D;
-  --ink-hover: #FFFFFF;
-  --on-ink:    #181818;
-  --on-brand:  #181818;
+  --on-tint:   #CED0DD;
+  --on-tint-quiet: #9897B5;
 
-  --brand:     #9796FB;
-  --brand-2:   #B4B3FD;
-  --brand-line: rgba(151,150,251,.35);
-  --brand-line-2: rgba(151,150,251,.4);
-  --brand-ring: rgba(151,150,251,.25);
+  --brand:     #A9A8FF;
+  --brand-2:   #C4C3FF;
+  --fill:      #5150F6;
+  --fill-hover: #6665F8;
+  --on-fill:   #FFFFFF;
+  --brand-line: rgba(169,168,255,.3);
+  --brand-line-2: rgba(169,168,255,.4);
+  --brand-ring: rgba(169,168,255,.22);
 
   --good:      #5BC98C;
   --good-fill: rgba(91,201,140,.12);
@@ -150,17 +142,8 @@
   --warn-fill: rgba(240,175,91,.14);
   --warn-line: rgba(240,175,91,.35);
 
-  --term:      #101010;
-  --term-text: rgba(237,239,248,.86);
-  --term-bad:  #EE786C;
-  --term-quiet: rgba(237,239,248,.43);
-
-  /* on dark a shadow barely shows: the borders carry the edges */
-  --shadow-card: none;
-  --shadow-tile: none;
   --shadow-win:  0 26px 60px -34px rgba(0,0,0,.7);
   --shadow-pop:  0 24px 50px -30px rgba(0,0,0,.8);
-  --shadow-chip: none;
   --shadow-drawer: -24px 0 60px -18px rgba(0,0,0,.6);
 }
 
@@ -190,6 +173,8 @@ body {
 
 a { color: var(--brand); }
 a:hover { color: var(--brand-2); }
+/* a path or a piece of code inside a sentence is data: the mono, never the computer's own */
+code { font-family: var(--mono); font-size: .93em; }
 
 /* feel layer: consistent focus + press across every control */
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -197,11 +182,17 @@ input[type="checkbox"] { accent-color: var(--brand); width: 15px; height: 15px; 
 button:active:not(:disabled) { transform: translateY(0.5px); }
 button.drill:active, button.name-drill:active, .cohort-row:active { transform: none; }
 
-/* the mono label: Geist Mono 10.5px, uppercase, .1em, quiet grey (the site's .hs-k) */
-.k, .kpi-label, .kpi-range, .badge, .pill, .col-group-title, .drawer-section, .set-row label,
-.winbar span, .meta-pill, .gate-kick, .section {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-3); font-weight: 400;
+/* Two fonts, like the HYROS app: Inter for every word and figure, Geist Mono for small data only
+   (a count, a date, an id, an address). Nothing is set in capitals. */
+/* a label: Inter 12.5px medium in the secondary ink. The 14px line keeps every labelled box its size */
+.k, .kpi-label, .kpi-range, .col-group-title, .drawer-section, .set-row label, .section {
+  font-family: var(--sans); font-size: 12.5px; line-height: 14px; letter-spacing: 0;
+  color: var(--ink-2); font-weight: 500;
+}
+/* a small tag: a badge, a pill, the model label, the kicker */
+.badge, .pill, .meta-pill, .gate-kick {
+  font-family: var(--sans); font-size: 10.5px; line-height: 13px; letter-spacing: 0;
+  color: var(--ink-3); font-weight: 500;
 }
 
 /* `hidden` must beat every display rule: a bare `display:grid/flex` on an
@@ -220,13 +211,13 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 .winbar i { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-4); }
 .winbar span {
   position: absolute; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: .02em; text-transform: none;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0; color: var(--ink-3);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%;
 }
 
 
 /* ---------- gate ---------- */
-/* the sign-in screen keeps the cream ground, so its one window reads as an object */
+/* the sign-in screen sits on the soft lavender, so its one window reads as an object */
 .gate {
   min-height: 100vh; display: grid; place-items: center; padding: 24px; position: relative;
   background: var(--bg);
@@ -235,12 +226,12 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 .gate-card { width: min(420px, 100%); padding: 0; text-align: center; }
 .gate-body { padding: 34px 30px 30px; }
 .gate-sven { width: 78px; height: auto; margin: 0 auto 18px; display: block; }
-.gate-kick { margin-bottom: 10px; color: var(--brand); }
+.gate-kick { margin-bottom: 10px; font-size: 12px; font-weight: 600; color: var(--brand); }
 .gate-card h1 {
-  margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 30px;
-  line-height: 1.1; letter-spacing: -0.012em;
+  margin: 0 0 8px; font-weight: 600; font-size: 26px;
+  line-height: 33px; letter-spacing: -0.02em;
 }
-.gate-card h1 b { font-weight: 400; color: var(--brand); }
+.gate-card h1 b { font-weight: 600; color: var(--brand); }
 .gate-card p { margin: 0 0 22px; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
 
 /* ---------- chrome ---------- */
@@ -249,9 +240,13 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 .app-main { flex: 1 1 0; min-width: 0; }
 
 /* ---------- the menu: the logo, the sections, and at the very bottom Return, a rule, Add Feature ---------- */
-/* White and flush: one hairline marks the column. The head row is as tall as
-   the top bar, so the two hairlines meet in one corner and the handle sits on
-   it. `data-side="min"` on the root minimizes it to the icons. */
+/* White and flush: one hairline marks the column. It stays white on purpose:
+   inside HYROS it stands right beside the app's own lavender menu and must not
+   read as a second copy of it. The current row is flat on the lavender key,
+   its name in the brand color, with a bar on the column's edge (the app's
+   pattern for a list next to its menu). The head row is as tall as the top
+   bar, so the two hairlines meet in one corner and the handle sits on it.
+   `data-side="min"` on the root minimizes it to the icons. */
 .side {
   --side-w: 228px; --side-pad: 14px;
   position: sticky; top: 0; z-index: 25; flex: none;
@@ -281,22 +276,27 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 /* NOTE: selectors carry `.side .side-item` specificity so the generic button
    and link rules can never repaint a row of the menu. */
 .side .side-item {
-  display: flex; align-items: center; gap: 11px; width: 100%; height: 38px; padding: 0 11px;
+  position: relative; display: flex; align-items: center; gap: 11px; width: 100%; height: 38px; padding: 0 11px;
   border: 0; border-radius: 8px; background: none;
   font-size: 13.5px; font-weight: 500; line-height: 1; color: var(--ink-2);
   text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: background .13s, color .13s;
 }
 .side .side-item:hover:not(:disabled) { background: var(--surface-3); border: 0; color: var(--ink); }
-.side .side-item.active, .side .side-item.active:hover:not(:disabled) { color: var(--brand); background: var(--lavbg); }
-.side-item svg { flex: none; width: 18px; height: 18px; display: block; }
+.side .side-item.active, .side .side-item.active:hover:not(:disabled) { color: var(--brand); background: var(--lavbg); font-weight: 600; }
+.side .side-item.active::before {
+  content: ""; position: absolute; top: 7px; bottom: 7px; left: calc(-1 * var(--side-pad)); width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--brand);
+}
+.side-item svg { flex: none; width: 18px; height: 18px; display: block; color: var(--ink-3); }
+.side .side-item:hover:not(:disabled) svg, .side .side-item.active svg { color: inherit; }
 .side-item svg.i-back { width: 23px; }
 .side-foot { margin-top: auto; padding: 0 var(--side-pad) 14px; }
 .side-rule { height: 1px; margin: 10px 0; border: 0; background: var(--border); }
 .side .side-add { justify-content: space-between; padding-right: 7px; color: var(--ink); }
 .side-plus {
   flex: none; width: 24px; height: 24px; display: grid; place-items: center;
-  border: 1px solid var(--border-2); border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 7px;
 }
 .side-plus svg { width: 14px; height: 14px; }
 /* inside HYROS the frame cannot navigate the tab, and the user is already in HYROS */
@@ -338,10 +338,10 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 .meta > span + span::before { content: "·"; margin: 0 10px; color: var(--border-2); }
 /* the ::before dot would land INSIDE the pill's rounded box: space it with margin instead */
 .meta > span.meta-pill::before { content: none; }
-/* the attribution model: the site's "Model · …" mono label with its dot, purple because it is HYROS's */
+/* the attribution model: a "Model · …" label with its dot, in the brand color because it is HYROS's */
 .meta-pill {
   display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 12px;
-  font-size: 10px; letter-spacing: .06em; color: var(--brand);
+  font-size: 12px; color: var(--brand);
 }
 .meta-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
 .spacer { margin-left: auto; }
@@ -361,15 +361,15 @@ button.drill:active, button.name-drill:active, .cohort-row:active { transform: n
 
 button, .btn {
   font: inherit; cursor: pointer; border-radius: var(--r-btn);
-  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-2); background: var(--surface); color: var(--ink);
   padding: 7px 14px; font-size: 13.5px; font-weight: 400; line-height: 1.25;
   transition: background .13s, border-color .13s, color .13s;
 }
-button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-2); }
+button:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-2); }
 button:disabled { opacity: .45; cursor: not-allowed; }
-/* the ONE primary action per screen is INK (the site's .ncl-btn-dark) */
-button.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
-button.primary:hover:not(:disabled) { background: var(--ink-hover); border-color: var(--ink-hover); }
+/* the ONE main action per screen is the brand fill, like the HYROS app's main button */
+button.primary { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--fill-hover); border-color: var(--fill-hover); }
 /* the quiet text action: underlined grey, purple on hover */
 .linkish {
   background: none; border: 0; padding: 12px 0 0; color: var(--ink-3); font-size: 12.5px;
@@ -388,40 +388,50 @@ button.primary:hover:not(:disabled) { background: var(--ink-hover); border-color
 .theme-toggle .i-sun, :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 
-/* ---------- tabs: the views of the dashboard (the site's .mcp-dnav), first in the topbar ---------- */
-/* NOTE: selectors carry `.tabs button` specificity so the generic
+/* ---------- tabs: the views of the dashboard, first in the topbar ---------- */
+/* Tabs are places, like the HYROS app's: they stand on the top bar's line, and
+   the open one is the lavender key with its name and a 2px line in the brand
+   color. The negative margin is the bar's own bottom padding.
+   NOTE: selectors carry `.tabs button` specificity so the generic
    `button:hover:not(:disabled)` fill can never repaint a tab. */
 .tabs {
-  display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto;
+  display: flex; align-items: center; gap: 6px; min-width: 0; overflow-x: auto;
+  align-self: flex-end; margin-bottom: -8px;
 }
 .tabs .tab {
-  border: 0; background: none; color: var(--ink-2); padding: 5px 10px;
-  border-radius: 6px; font-size: 12.5px; font-weight: 400; white-space: nowrap;
-  transition: color .13s, background .13s;
+  height: 38px; border: 0; background: none; color: var(--ink-2); padding: 0 13px;
+  border-radius: 8px 8px 0 0; font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: color .13s, background .13s, box-shadow .13s;
 }
-.tabs button.tab:hover:not(:disabled) { background: var(--surface-3); border-color: transparent; color: var(--ink); }
-.tabs button.tab.active, .tabs button.tab.active:hover:not(:disabled) { color: var(--brand); background: var(--lavbg); font-weight: 500; }
+.tabs button.tab:hover:not(:disabled) { background: var(--surface-3); border-color: transparent; color: var(--ink); box-shadow: inset 0 -2px 0 var(--border-2); }
+.tabs button.tab.active, .tabs button.tab.active:hover:not(:disabled) { color: var(--brand); background: var(--lavbg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--brand); }
 
 /* the page: white from edge to edge. A view has no outer box; it starts on the gutter. */
 .panel { padding: 12px var(--gut) 56px; }
 .panel[hidden] { display: none; }
-/* a section heading inside a view: a mono label with room for a count beside it */
-.section { margin: 22px 0 10px; display: flex; gap: 10px; align-items: baseline; }
+/* a section heading inside a view: a title with room for a count beside it */
+.section { margin: 22px 0 10px; display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 
 /* ---------- controls ---------- */
 .controls {
   display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;
 }
-/* the segmented control (the site's .bx-tabs): a cream track, the active chip a white card */
-.chipset { display: inline-flex; background: var(--surface-4); border-radius: 8px; padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
+/* a button in a row of controls is a secondary action: white, a lavender line, medium weight */
+.controls button:not(.chip):not(.linkish):not(.primary) { font-weight: 500; }
+/* the segmented control: a soft lavender track with a hairline, the chosen chip a white key with a lavender ring */
+.chipset { display: inline-flex; background: var(--track); box-shadow: inset 0 0 0 1px var(--border); border-radius: 8px; padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
 .chip {
   border: 0; background: none; color: var(--ink-2); padding: 5px 10px; border-radius: 6px;
   font-size: 12.5px; line-height: 1.3; white-space: nowrap;
   transition: background .13s, color .13s, box-shadow .13s;
 }
 .chip:hover:not(:disabled) { background: var(--chip-hover); border-color: transparent; color: var(--ink); }
-.chip.active, .chip.active:hover { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: var(--shadow-chip); }
+.chip.active, .chip.active:hover { background: var(--key); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--brand-line); }
 .chip:disabled { opacity: .35; }
+/* a chipset of places (role="tablist": the levels of a report, the tabs inside a view) reads in the
+   lavender ink, the chosen one in the brand color; a chipset of choices (a date range) stays neutral */
+.chipset[role="tablist"] .chip { color: var(--on-tint); }
+.chipset[role="tablist"] .chip.active { color: var(--brand); }
 
 input[type="search"], select, input[type="number"], input[type="date"] {
   padding: 7px 12px; background: var(--surface); border: 1px solid var(--border-2);
@@ -435,52 +445,62 @@ input[type="search"]:focus, select:focus, input[type="number"]:focus, input[type
 }
 input::placeholder { color: var(--ink-3); }
 
-/* ---------- KPI tiles (the site's .eo-kpi) ---------- */
+/* ---------- KPI tiles ---------- */
 .kpis {
   display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
 }
 /* the range and note lines, and the strip of minor counts, take a row of their own */
 .kpis > :not(.kpi) { flex: 0 0 100%; }
-/* the date range prints ONCE above the tiles, never per card; its dot is purple because the range is what HYROS read */
+/* the date range prints ONCE above the tiles, never per card, in plain words; its dot is purple because the range is what HYROS read */
 .kpi-range { display: flex; align-items: center; gap: 7px; margin: 0 2px -2px; }
 .kpi-range::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--brand); }
 /* tiles share the row evenly up to a comfortable width, so a row of three and a row of eight both look placed */
 .kpi {
-  flex: 1 1 160px; min-width: 0; max-width: 300px;
+  flex: 1 1 160px; min-width: 0; max-width: 300px; container-type: inline-size;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--r-tile); padding: 10px 14px 9px; position: relative;
-  box-shadow: var(--shadow-tile);
 }
 .kpi-label { margin-bottom: 5px; }
+/* a figure: Inter semibold. The line height is set in px so the tile keeps its size */
 .kpi-value {
-  font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.05; white-space: nowrap;
-  letter-spacing: -0.012em; font-variant-numeric: tabular-nums; color: var(--ink);
+  font-weight: 600; font-size: 22px; line-height: 24.15px; white-space: nowrap;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+/* A long figure steps down instead of leaving its tile: 11+ characters (a six-figure money value)
+   19px, 13+ (seven figures) 17px, set by kpis(); every figure one step down when the tile's
+   content box is under 134px. Each step keeps the line box it had. */
+.kpi-value.lg { font-size: 19px; line-height: 21px; }
+.kpi-value.xl { font-size: 17px; line-height: 18.9px; }
+@container (max-width: 134px) {
+  .kpi-value { font-size: 19px; line-height: 21px; }
+  .kpi-value.lg { font-size: 17px; line-height: 18.9px; }
+  .kpi-value.xl { font-size: 16px; line-height: 17.85px; }
 }
 /* the line under a figure: context the view already holds (a share, a rate, a unit cost) */
 .kpi-sub {
   display: flex; align-items: center; gap: 8px; margin-top: 5px; white-space: nowrap;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-3);
+  font-size: 12px; line-height: 14px; color: var(--ink-3);
 }
 .kpi-sub > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* the meter beside it: the whole bar is the figure above, the pale part the share the line names */
 /* it gives up its width before the text beside it is cut */
 .kpi-meter { flex: 1 1 24px; min-width: 24px; max-width: 54px; height: 5px; border-radius: 3px; background: var(--brand); overflow: hidden; }
 .kpi-meter i { display: block; height: 100%; background: var(--bar-rest); box-shadow: 2px 0 0 var(--lavbg); }
-/* the HYROS-attributed figure: the highlight tile (the site's .eo-kpi.is-ltv) */
+/* the HYROS-attributed figure: the highlight tile, on the lavender key with its name in the brand color; the figure stays ink */
 .kpi.hy { background: var(--lavbg); border-color: var(--brand-line); }
-.kpi.hy .kpi-value, .kpi.hy .kpi-sub { color: var(--brand); }
+.kpi.hy .kpi-label { color: var(--brand); font-weight: 600; }
+.kpi.hy .kpi-sub { color: var(--on-tint-quiet); }
 /* the strip under the tiles: the counts that support the headline figures, one line each */
 .stats {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-tile);
-  box-shadow: var(--shadow-tile);
 }
 .stat { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 9px 14px 8px; border-left: 1px solid var(--rule); }
 .stat:first-child { border-left: 0; }
 .stat .kpi-label { margin: 0; }
 .stat b {
-  font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.1; white-space: nowrap;
-  letter-spacing: -0.012em; font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: 17px; line-height: 18.7px; white-space: nowrap;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
 }
 .stat .kpi-sub { margin: 0 0 0 auto; min-width: 0; }
 @media (max-width: 1180px) {
@@ -488,35 +508,19 @@ input::placeholder { color: var(--ink-3); }
   .stat:nth-child(odd) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
 }
-/* ---------- the stage (the site's lavender zebra panel) ---------- */
-/* A view's headline numbers sit on ONE stage: a lavender panel with the brand
-   print, the tiles white and lifted on it. A picture that belongs with them (a
-   chart) rides the stage in a .stage-card. Everything else in the view sits
-   straight on the white page. */
+/* ---------- the stage: the frame of a view's headline numbers ---------- */
+/* A view's headline numbers sit in ONE frame: a white panel with a lavender
+   outline and the tiles outlined inside it, like the widgets of the HYROS
+   app's dashboard. A picture that belongs with them (a chart) rides in it in
+   a .stage-card. Everything else in the view sits straight on the white page.
+   The outline is drawn inside the box, so the frame takes no room of its own. */
 .kpi-stage {
-  position: relative; isolation: isolate; overflow: hidden;
+  position: relative; overflow: hidden;
   margin: 0 0 16px; padding: 16px 18px 18px;
-  border-radius: var(--r-stage); background: var(--lavbg);
-}
-/* the print: the brand zebra, cut out of the brand color by a mask, so it follows the theme */
-.kpi-stage::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--brand); opacity: .07;
-  -webkit-mask: url("assets/brand/zebra-print.svg") center / cover no-repeat;
-  mask: url("assets/brand/zebra-print.svg") center / cover no-repeat;
+  border-radius: var(--r-stage); background: var(--surface); box-shadow: inset 0 0 0 1px var(--brand-line);
 }
 .kpi-stage > :last-child, .kpi-stage > .kpis:last-child { margin-bottom: 0; }
-.kpi-stage .kpi-range { color: var(--ink-2); }
-.kpi-stage .kpi, .kpi-stage .stats, .stage-card {
-  background: var(--surface); border-color: transparent; box-shadow: var(--shadow-tile);
-}
-.stage-card { min-width: 0; padding: 12px 14px 14px; border: 1px solid transparent; border-radius: var(--r-tile); }
-/* on a stage the HYROS-attributed figure is the solid brand block (the site's highlight) */
-.kpi-stage .kpi.hy { background: var(--brand); }
-.kpi-stage .kpi.hy .kpi-label, .kpi-stage .kpi.hy .kpi-value, .kpi-stage .kpi.hy .kpi-sub { color: var(--on-brand); }
-.kpi-stage .kpi.hy .kpi-label { opacity: .78; }
-.kpi-stage .kpi.hy .kpi-meter { background: var(--on-brand); }
-.kpi-stage .kpi.hy .kpi-meter i { background: var(--lav); box-shadow: 2px 0 0 var(--brand); }
+.stage-card { min-width: 0; padding: 12px 14px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-tile); }
 @media (max-width: 640px) { .kpi-stage { padding: 14px 14px 16px; } }
 
 /* the entrance: one soft beat when a view paints fresh data. A view opts in by
@@ -531,13 +535,14 @@ input::placeholder { color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .is-fresh .kpi, .is-fresh .stats { animation: none; } }
 .good { color: var(--good); }
 .bad  { color: var(--bad); }
+/* a headline figure is ink, like the app's: a gain reads as ink and only a loss keeps its color */
+.kpi-value.good { color: var(--ink); }
 
-/* ---------- table (the site's .eo-dr rows inside a window) ---------- */
+/* ---------- table: the HYROS app's report table ---------- */
 .win .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
 .table-wrap {
   border: 1px solid var(--border); border-radius: var(--r-win);
   overflow: auto; background: var(--surface); max-height: 68vh;
-  box-shadow: var(--shadow-card);
 }
 /* the table a view ends on runs from edge to edge: it steps out of the page gutter,
    and its first and last cells keep the gutter so the text still lines up with the page */
@@ -551,59 +556,53 @@ th, td { padding: 10px 14px; text-align: right; white-space: nowrap; border-bott
 th:first-child, td:first-child { text-align: left; }
 th.txt, td.txt { text-align: left; }
 
+/* a column name: plain words in the quiet ink on a white head, a lavender line under the row */
 thead th {
-  position: sticky; top: 0; z-index: 3; background: var(--surface-2);
-  font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink-3); cursor: pointer; user-select: none;
-  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 3; background: var(--surface);
+  font-size: 12.5px; line-height: 14px; font-weight: 500;
+  color: var(--ink-3); cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--border-2);
 }
 thead th:hover { color: var(--ink); }
-th .arrow { opacity: .45; margin-left: 4px; font-size: 9px; }
-th.sorted { color: var(--brand); }
+th .arrow { opacity: .45; margin-left: 4px; font-size: 9px; line-height: 1; }
+th.sorted { color: var(--brand); font-weight: 600; }
 th.sorted .arrow { opacity: 1; }
 
 /* Sticky name column so metrics can scroll horizontally under it. */
 th:first-child, td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
-thead th:first-child { z-index: 4; background: var(--surface-2); }
+thead th:first-child { z-index: 4; background: var(--surface); }
 tbody tr:hover td { background: var(--surface-2); }
-tbody tr:hover td:first-child { background: var(--surface-3); }
 tbody tr:last-child td { border-bottom: 0; }
 
-/* the HYROS band: attributed columns read purple on lavender from the header down, like the site's HYROS column */
+/* what HYROS attributed: the column's NAME reads in the brand color. Its cells are ink like every
+   other cell: no colored band runs down the table */
 th.hy { color: var(--brand); }
-thead th.hy { background: var(--lavbg); }
-td.hy { background: var(--lavbg-2); color: var(--brand); }
-tbody tr:hover td.hy { background: var(--lavbg); }
-td.hy button.drill { color: var(--brand); }
 
-/* a table is ink by default, so the colors left mean something: purple is what
-   HYROS attributed, terracotta is a loss. A gain reads as ink. */
+/* a table is ink by default, so the color left means something: terracotta is a loss. A gain reads as ink. */
 tbody td.good { color: inherit; }
 /* zero and missing values step back, and so do the cents of a money value */
 td.zero { color: var(--ink-3); }
-td.hy.zero { color: var(--brand); opacity: .45; }
 .cents { opacity: .5; }
 
-/* the totals row is the ink bar that closes a table, the way the console closes the site's window */
+/* the totals row is a soft lavender band that closes a table, as in the HYROS app's reports */
 tfoot td, tfoot td.good {
-  position: sticky; bottom: 0; background: var(--term); color: var(--term-text);
-  font-weight: 500; border-bottom: 0; z-index: 3;
+  position: sticky; bottom: 0; background: var(--surface-3); color: var(--ink);
+  font-weight: 600; border-bottom: 0; z-index: 3;
 }
-tfoot td:first-child { z-index: 4; background: var(--term); }
-tfoot td.hy { background: var(--term); color: var(--lav); }
-tfoot td.bad { color: var(--term-bad); }
-/* a zero on the ink bar is quieter by its text color only: fading the cell would fade the bar under it to grey */
-tfoot td.zero, tfoot td.hy.zero { background: var(--term); color: var(--term-quiet); opacity: 1; }
-/* two sticky cells with fractional widths can leave a hairline seam between them: one ink pixel closes it */
-tfoot td { box-shadow: 1px 0 0 var(--term); }
+tfoot td:first-child { z-index: 4; background: var(--surface-3); }
+tfoot td.bad { color: var(--bad); }
+/* a zero on the band is quieter by its text color only: fading the cell would let the rows show through it */
+tfoot td.zero, tfoot td.hy.zero { color: var(--ink-3); opacity: 1; }
+/* a line over the band. And two sticky cells with fractional widths can leave a hairline seam between them: one pixel of the band closes it */
+tfoot td { box-shadow: inset 0 1px 0 var(--border-2), 1px 0 0 var(--surface-3); }
 
 .name-cell { display: flex; align-items: center; gap: 8px; }
 .sub { color: var(--ink-3); font-size: 11.5px; }
 .pill {
-  display: inline-block; font-size: 10px; letter-spacing: .06em; padding: 2px 7px; border-radius: 6px;
-  background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
+  display: inline-block; padding: 2px 7px; border-radius: 6px;
+  background: var(--surface-2); color: var(--on-tint-quiet); border: 1px solid var(--border);
 }
-.empty { padding: 44px; text-align: center; color: var(--ink-3); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+.empty { padding: 44px; text-align: center; color: var(--ink-3); font-size: 13px; line-height: 16px; }
 .sven-load { width: 52px; height: auto; display: block; margin: 0 auto 14px; animation: sven-think 1.8s ease-in-out infinite alternate; }
 @keyframes sven-think { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .sven-load { animation: none; } }
@@ -618,7 +617,7 @@ tfoot td { box-shadow: 1px 0 0 var(--term); }
 .note.err { background: var(--bad-fill); border-color: var(--bad-line); color: var(--bad); }
 .note.err b { color: var(--bad); }
 
-.rowcount { font-family: var(--mono); color: var(--ink-3); font-size: 11px; letter-spacing: .04em; text-transform: none; }
+.rowcount { font-family: var(--mono); color: var(--ink-3); font-size: 12px; line-height: 12px; font-weight: 400; letter-spacing: -.01em; }
 
 /* ---------- info bubble ---------- */
 /* a small round "i" beside a label; its sentence opens in ONE bubble the shell owns (src/ui/info.js).
@@ -692,8 +691,8 @@ button.drill {
 button.drill:hover { color: var(--brand-2); background: none; border: 0; }
 /* a number that opens detail reads as ink with a quiet dotted rule, purple under the pointer;
    a name or an email that opens detail (a text cell) keeps the purple */
-td:not(.txt):not(.hy) button.drill { color: inherit; text-decoration-color: var(--border-2); }
-td:not(.txt):not(.hy) button.drill:hover { color: var(--brand); text-decoration-color: currentColor; }
+td:not(.txt) button.drill { color: inherit; text-decoration-color: var(--border-2); }
+td:not(.txt) button.drill:hover { color: var(--brand); text-decoration-color: currentColor; }
 
 /* ---------- drawer ---------- */
 .drawer-scrim {
@@ -721,8 +720,8 @@ td:not(.txt):not(.hy) button.drill:hover { color: var(--brand); text-decoration-
   background: var(--surface-2);
 }
 .drawer-titles { flex: 1; min-width: 0; }
-.drawer-title { font-weight: 500; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.drawer-subtitle { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 3px; }
+.drawer-title { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-subtitle { font-size: 12px; line-height: 14px; color: var(--ink-3); margin-top: 3px; }
 .drawer-head button {
   width: 32px; height: 32px; padding: 0; flex: none;
   display: grid; place-items: center; font-size: 14px; line-height: 1;
@@ -821,7 +820,7 @@ button.name-drill:hover { color: var(--brand); text-decoration: underline dotted
   .table-wrap { scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
   .table-wrap.has-rail { scrollbar-width: none; }
 }
-/* the lane: air under the totals bar, then the bar and the count, on the page gutter */
+/* the lane: air under the totals band, then the bar and the count, on the page gutter */
 .hrail {
   order: 99; grid-column: 1 / -1;
   display: flex; align-items: center; gap: 18px; padding: 6px 0 2px;
@@ -835,13 +834,13 @@ button.name-drill:hover { color: var(--brand); text-decoration: underline dotted
 /* the track: 28px of target around an 8px bar */
 .hrail-track { position: relative; flex: 1; min-width: 0; height: 28px; cursor: pointer; touch-action: none; }
 .hrail-track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 8px; border-radius: 99px; background: var(--surface-4); }
-.hrail-thumb { position: absolute; top: 10px; height: 8px; border-radius: 99px; background: var(--lav); cursor: grab; transition: background .13s; }
+.hrail-thumb { position: absolute; top: 10px; height: 8px; border-radius: 99px; background: var(--brand); opacity: .5; cursor: grab; transition: opacity .13s; }
 .hrail-thumb::after { content: ""; position: absolute; inset: -10px 0; }
-.hrail-track:hover .hrail-thumb, .hrail.is-drag .hrail-thumb { background: var(--brand); }
+.hrail-track:hover .hrail-thumb, .hrail.is-drag .hrail-thumb { opacity: .85; }
 .hrail.is-drag .hrail-thumb { cursor: grabbing; }
 .hrail-track:focus-visible { outline: 0; }
 .hrail-track:focus-visible::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand); }
-.hrail-note { flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.hrail-note { flex: none; font-family: var(--mono); font-size: 11.5px; line-height: 14px; letter-spacing: -.01em; color: var(--ink-3); white-space: nowrap; }
 .hrail-note b { font-weight: 500; color: var(--ink); }
 
 /* ---------- header drag & drop ---------- */
@@ -869,7 +868,9 @@ button.drill.clip { text-align: left; }
 
 /* denser CRM table so the whole row fits a normal browser (the CRM view puts class="dense" on its table) */
 table.dense th, table.dense td { padding: 8px 9px; font-size: 12.5px; }
-table.dense .pill { font-size: 9.5px; padding: 2px 5px; }
+/* its column names keep the dense head's own line, so the head row keeps its height */
+table.dense thead th { line-height: 17px; }
+table.dense .pill { font-size: 10px; padding: 2px 5px; }
 
 /* ---------- attribution model selector ---------- */
 .attr-panel { width: 320px; max-height: none; padding: 6px; }
@@ -887,9 +888,8 @@ table.dense .pill { font-size: 9.5px; padding: 2px 5px; }
 .fpanel {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--r-win); padding: 18px 20px; margin-bottom: 14px;
-  box-shadow: var(--shadow-card);
 }
-.fpanel h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 400; font-size: 19px; letter-spacing: -0.01em; }
+.fpanel h3 { margin: 0 0 4px; font-weight: 600; font-size: 17px; line-height: 23px; letter-spacing: -0.015em; }
 .fpanel .fhint { color: var(--ink-3); font-size: 12px; margin-bottom: 14px; }
 .fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 860px) { .fcols { grid-template-columns: 1fr; } }
@@ -934,5 +934,6 @@ table.dense .pill { font-size: 9.5px; padding: 2px 5px; }
   .side-rule { width: 1px; height: 20px; margin: 0 6px; }
   .side .side-item { width: 38px; justify-content: center; padding: 0; gap: 0; }
   .side-item > span { display: none; }
+  .side .side-item.active::before { display: none; }
   .side .side-handle { display: none; }
 }

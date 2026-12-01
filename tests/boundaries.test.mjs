@@ -187,10 +187,13 @@ function tokensOf(css, selector) {
   return new Map([...block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }
 
-test('every file styles.css loads exists: the fonts and the stage print', () => {
+test('every file styles.css loads exists, and it loads two font families and no print', () => {
   const css = readFileSync(join(ROOT, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const urls = [...new Set([...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]))];
-  assert.ok(urls.includes('assets/brand/zebra-print.svg'), 'the stage print');
+  assert.ok(urls.length > 0);
+  const families = [...new Set([...css.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(families, ['Geist Mono', 'Inter'], 'two families, like the HYROS app: no serif');
+  assert.equal(/zebra/.test(css), false, 'the frame of the headline numbers has no print');
   for (const url of urls) assert.ok(existsSync(join(ROOT, url)), `${url} is missing`);
 });
 
@@ -243,15 +246,31 @@ test('a minimized menu is remembered under one key, read before the first paint'
   assert.match(css, /:root\[data-embedded\] \.side-return \{ display: none; \}/, 'inside HYROS the Return row is off');
 });
 
-test('a zero on the totals bar dims its text, never the cell: the ink bar stays solid', () => {
+test('a zero on the totals band dims its text, never the cell: the band stays solid', () => {
   const css = readFileSync(join(ROOT, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...css.matchAll(/([^{}]*tfoot[^{}]*)\{([^{}]*)\}/g)];
   assert.ok(rules.length > 0);
   for (const [, selector, body] of rules) {
     const opacity = body.match(/opacity:\s*([\d.]+)/);
-    if (opacity) assert.equal(Number(opacity[1]), 1, `${selector.trim()} fades a cell of the totals bar`);
+    if (opacity) assert.equal(Number(opacity[1]), 1, `${selector.trim()} fades a cell of the totals band`);
   }
-  assert.match(css, /tfoot td\.zero, tfoot td\.hy\.zero \{[^}]*color: var\(--term-quiet\)[^}]*opacity: 1/);
+  assert.match(css, /tfoot td\.zero, tfoot td\.hy\.zero \{[^}]*color: var\(--ink-3\)[^}]*opacity: 1/);
+});
+
+test('the look is the HYROS app\'s: words in sentence case, no shadow on the page, one filled button', () => {
+  const css = readFileSync(join(ROOT, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheets = [css, ...walk(join(SRC, 'views'), '.css').map((file) => readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))];
+  for (const sheet of sheets) {
+    assert.equal(/text-transform:\s*uppercase/.test(sheet), false, 'nothing is set in capitals');
+    assert.equal(/var\(--serif\)/.test(sheet), false, 'there is no serif');
+  }
+  assert.match(css, /button\.primary \{[^}]*background: var\(--fill\)/, 'the main button is the brand fill');
+  assert.match(css, /(?:^|\n)code \{[^}]*font-family: var\(--mono\)/, 'code inside a sentence is the mono, not the computer\'s own');
+  for (const selector of ['.kpi', '.stats', '.table-wrap', '.fpanel', '.kpi-stage']) {
+    const rule = css.match(new RegExp(`(?:^|\\n)${selector.replace('.', '\\.')} \\{([^}]*)\\}`));
+    assert.ok(rule, `styles.css has a ${selector} rule`);
+    assert.equal(/box-shadow:(?!\s*inset)/.test(rule[1]), false, `${selector} is outlined, not lifted`);
+  }
 });
 
 test('an explainer lives in the info bubble: the shell owns the one bubble, a view only writes the button', () => {

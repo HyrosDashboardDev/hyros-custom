@@ -12,9 +12,9 @@ import {
 } from '../src/views/report/load.js';
 import {
   levelRows, enrichAds, filterRows, rowDrillTags, drillTags, readCols, writeCols, usableCols, colPanelHtml, COLS_KEY, toneClass,
-  DRILL_METRIC,
+  DRILL_METRIC, readFold, writeFold, FOLD_KEY, HIDE_ZERO_DEFAULT,
 } from '../src/views/report/columns.js';
-import { notesHtml, tableHtml, kpiHtml, chartHtml, cellText } from '../src/views/report/view.js';
+import { notesHtml, tableHtml, kpiHtml, chartHtml, cellText, foldButtonHtml } from '../src/views/report/view.js';
 import { DRILL_METRICS } from '../src/ui/drill.js';
 
 const NOW = new Date('2026-10-14T15:30:00Z');
@@ -552,4 +552,35 @@ test('a table cell steps back when it has nothing to say, and so do the cents th
   assert.match(html, /<td class="hy zero">-<\/td>/);
   assert.equal(html.includes('winbar'), false, 'the table carries no window bar of its own');
   assert.match(html, /^<div class="table-wrap bleed">/, 'the table runs from edge to edge, in no box of its own');
+});
+
+test('the fold is kept between loads, and a blocked storage never throws', () => {
+  const store = new Map();
+  const fake = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  assert.equal(readFold(fake), false, 'the stage shows until it is folded');
+  writeFold(true, fake);
+  assert.equal(store.get(FOLD_KEY), '1');
+  assert.equal(readFold(fake), true, 'a folded report opens folded');
+  writeFold(false, fake);
+  assert.equal(readFold(fake), false, 'and opening it again is kept too');
+  const broken = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  assert.equal(readFold(broken), false);
+  assert.doesNotThrow(() => writeFold(true, broken));
+});
+
+test('the fold button says what a press does, in both states', () => {
+  const open = foldButtonHtml(false);
+  assert.match(open, /class="report-fold" data-fold aria-expanded="true"/);
+  assert.match(open, /<span data-fold-label>Hide stats<\/span>/);
+  const folded = foldButtonHtml(true);
+  assert.match(folded, /aria-expanded="false"/);
+  assert.match(folded, /<span data-fold-label>Show stats<\/span>/);
+  assert.match(open, /stroke="currentColor"/, 'the arrow takes the button\'s color, so it follows the theme');
+});
+
+test('hide zero spend starts on: a row with no spend stays out until the box is unticked', () => {
+  assert.equal(HIDE_ZERO_DEFAULT, true);
+  const rows = [{ id: 'a', name: 'Paid', cost: 12 }, { id: 'b', name: 'No spend', cost: 0 }, { id: 'c', name: 'No cost field' }];
+  assert.deepEqual(filterRows(rows, { hideZero: HIDE_ZERO_DEFAULT }).map((r) => r.id), ['a']);
+  assert.deepEqual(filterRows(rows, { hideZero: false }).map((r) => r.id), ['a', 'b', 'c']);
 });

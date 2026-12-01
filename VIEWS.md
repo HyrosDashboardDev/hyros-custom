@@ -105,14 +105,14 @@ Use these before writing any CSS. `UI-STYLE-GUIDE.md` explains each one.
 - The stage: `.kpi-stage` around the tiles (`<div class="kpi-stage">${tiles}</div>`),
   one per view. The page is white and a view has no outer box: controls
   and notes first, the stage, then the content straight on the page.
-  `.stage-card` is a white card on the stage for a picture that belongs
+  `.stage-card` is an outlined card in the stage for a picture that belongs
   with the numbers (`src/views/_template/` is the recipe, the Performance
   Report's `.report-app` the full reference). `.win` and `.winbar` (three
   `<i></i>` dots and a `<span>` address) are for the gate only.
 - Tables: `.table-wrap` around a `<table>`, with `.bleed` on the table a
   view ends on so it runs from edge to edge; `th.txt`/`td.txt` for text
   columns; `th.hy`/`td.hy` for the HYROS-attributed columns; `tfoot` for the
-  totals row (the ink bar); `td.zero` on a zero or missing value and
+  totals row (the soft lavender band); `td.zero` on a zero or missing value and
   `<span class="cents">` around the cents of a money value, so both print
   quieter; `td.bad` on a loss (a gain stays ink); `.sorted` and `.arrow` on sorted headers; `table.dense` for the
   denser CRM table; `.name-cell` for a name plus pill; `.col-wrap` /

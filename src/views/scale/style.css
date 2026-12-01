@@ -33,4 +33,4 @@
 .scale-stats { display: grid; gap: 8px; }
 .scale-stat { padding: 9px 11px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
 .scale-stat .kpi-label { margin-bottom: 3px; }
-.scale-stat b { font-family: var(--serif); font-weight: 400; font-size: 17px; font-variant-numeric: tabular-nums; }
+.scale-stat b { font-weight: 600; font-size: 16px; line-height: 17px; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
