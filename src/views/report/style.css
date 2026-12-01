@@ -46,6 +46,14 @@
   .report-app .report-tools { grid-column: 1 / -1; justify-content: flex-start; }
 }
 
+/* The fold, at the end of the scope bar: it closes the stage, so the scope bar sits right over
+   the table. The stage stays in the page and is only hidden, so opening it again is instant. */
+.report-app .report-fold { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.report-fold-ico { flex: none; transition: transform .15s; }
+.report-app[data-folded] .report-fold-ico { transform: rotate(180deg); }
+.report-app[data-folded] .report-top { display: none; }
+@media (prefers-reduced-motion: reduce) { .report-fold-ico { transition: none; } }
+
 /* the report's controls run one step smaller than the kit's */
 .report-app .chip { padding: 4px 9px; font-size: 12px; }
 .report-app select, .report-app input[type="search"], .report-app input[type="number"], .report-app input[type="date"] { padding: 5px 10px; font-size: 12.5px; }
@@ -67,6 +75,8 @@
 /* the rows as bars: lavender is what HYROS attributed, the ink mark what the platform reported */
 .report-chart { display: flex; flex-direction: column; min-width: 0; }
 .report-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; min-height: 13px; }
+/* the chart's title: a small title, not a label */
+.report-chart-head .k { font-size: 13px; line-height: 13px; font-weight: 600; color: var(--ink); }
 .report-leg { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
 .report-leg i { width: 10px; height: 8px; border-radius: 2px; background: var(--lav); }
 .report-leg i.is-mark { width: 14px; height: 0; border-radius: 0; background: none; border-top: 1.6px solid var(--ink); margin-left: 8px; }

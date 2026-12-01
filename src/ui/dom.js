@@ -43,10 +43,13 @@ export function kpis(items) {
     const { label, value, cls } = item;
     const tile = cls === 'hy' ? ' hy' : '';
     const tone = cls === 'good' || cls === 'bad' ? ` ${cls}` : '';
+    // A long figure (a six-figure money value) steps down so it never leaves the tile (styles.css .kpi-value).
+    const text = String(value ?? '');
+    const size = text.length >= 13 ? ' xl' : text.length >= 11 ? ' lg' : '';
     return `
     <div class="kpi${tile}">
       <div class="kpi-label">${esc(label)}</div>
-      <div class="kpi-value${tone}">${esc(value)}</div>
+      <div class="kpi-value${tone}${size}">${esc(text)}</div>
       ${subLine(item)}
     </div>`;
   }).join('');

@@ -14,7 +14,7 @@ import { infoButton } from '../../ui/info.js';
 import {
   LEVELS, LEVEL_LABEL, CHILD_LEVEL, HY, KPIS, DRILL_METRIC, SELECTABLE, loadKindOf,
   readCols, writeCols, activeCols, colPanelHtml, formatCell, toneClass, rowDrillTags, drillTags,
-  levelRows, enrichAds, filterRows,
+  levelRows, enrichAds, filterRows, readFold, writeFold, HIDE_ZERO_DEFAULT,
 } from './columns.js';
 import {
   MODELS, MAX_WINDOW, renderDeadline, resolveRange, rangeLabel, partitionAccounts, loadReport, createSerial,
@@ -29,7 +29,8 @@ const state = {
   window: 0,
   selected: null,           // Set of ad-account ids, or null for all
   search: '',
-  hideZero: false,
+  hideZero: HIDE_ZERO_DEFAULT,
+  folded: null,             // the stage folded away; read from storage on first render
   sort: { col: 'cost', dir: 'desc' },
   path: [],                 // crumbs: { level, id, name }
   cols: null,
@@ -51,6 +52,26 @@ const RANGE_CHIPS = [
 
 const authError = (err) => err?.code === 'SIGN_IN' || err?.code === 'auth' || err?.code === 'NO_TOKEN';
 
+/* ---------------- the fold ---------------- */
+
+/** The words of the fold button in each state. */
+const foldText = (folded) => (folded
+  ? { label: 'Show stats', title: 'Show the headline numbers and the chart' }
+  : { label: 'Hide stats', title: 'Hide the headline numbers and the chart, so the table sits right under this row' });
+
+/**
+ * The button at the end of the scope bar: it folds the stage away (the range
+ * line, the tiles, the strip and the bars) and brings it back. The arrow
+ * points up while the stage shows; the stylesheet turns it when folded.
+ */
+export function foldButtonHtml(folded) {
+  const t = foldText(folded);
+  return `<button type="button" class="report-fold" data-fold aria-expanded="${folded ? 'false' : 'true'}" title="${t.title}">
+        <svg class="report-fold-ico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-fold-label>${t.label}</span>
+      </button>`;
+}
+
 /* ---------------- controls ---------------- */
 
 function controlsHtml(ctx, { supported }) {
@@ -68,7 +89,7 @@ function controlsHtml(ctx, { supported }) {
     </label>`).join('');
 
   return `
-    <div class="report-app">
+    <div class="report-app"${state.folded ? ' data-folded' : ''}>
     <div class="controls report-bar">
       <div class="chipset" role="tablist" aria-label="Level">${chips(LEVELS, state.level, 'level')}</div>
       <div class="chipset" aria-label="Range">${chips(RANGE_CHIPS, state.rangeKey, 'range')}</div>
@@ -87,6 +108,7 @@ function controlsHtml(ctx, { supported }) {
         <input type="number" data-window min="0" max="${MAX_WINDOW}" step="1" value="${esc(lastClick ? state.window : 0)}"${lastClick ? '' : ' disabled'} aria-label="Attribution window in days">
         <span class="sub">days</span>
       </label>
+      ${foldButtonHtml(state.folded)}
     </div>
     <div class="controls report-tools">
       <input type="search" data-search placeholder="Search name or id" value="${esc(state.search)}" aria-label="Search">
@@ -149,6 +171,18 @@ function wireControls(ctx, { supported }) {
 
   $('[data-search]').addEventListener('input', (e) => { state.search = e.target.value; paintBody(ctx); });
   $('[data-hide-zero]').addEventListener('change', (e) => { state.hideZero = e.target.checked; paintBody(ctx); });
+
+  // The fold: the stage is still painted, the stylesheet hides it, so opening it again costs nothing.
+  const foldBtn = $('[data-fold]');
+  foldBtn.addEventListener('click', () => {
+    state.folded = !state.folded;
+    writeFold(state.folded);
+    const t = foldText(state.folded);
+    root.querySelector('.report-app').toggleAttribute('data-folded', state.folded);
+    foldBtn.setAttribute('aria-expanded', state.folded ? 'false' : 'true');
+    foldBtn.title = t.title;
+    foldBtn.querySelector('[data-fold-label]').textContent = t.label;
+  });
 
   // Panels: open one at a time, close on a click elsewhere in the view.
   const acctPanel = $('[data-acct-panel]');
@@ -486,6 +520,7 @@ async function render(ctx) {
   const isCurrent = () => seq === renderSeq;
   const deadline = renderDeadline(Date.now());
   if (!state.cols) state.cols = readCols();
+  if (state.folded === null) state.folded = readFold();
 
   const account = await data.account();
   const tz = account?.timezone || 'UTC';
@@ -581,7 +616,7 @@ function emptyModel() {
 export const view = {
   id: 'report',
   title: 'Performance Report',
-  version: '0.3.0',
+  version: '0.3.1',
   description: 'What each traffic source, ad account, campaign, ad set and ad cost and earned, under the attribution model you pick.',
   style: true,
   tools: ['/user-info', '/leads', '/ad-accounts', '/attribution', '/sources'],
