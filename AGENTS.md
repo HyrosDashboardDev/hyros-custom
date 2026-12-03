@@ -47,6 +47,15 @@ worked on by HYROS developers. Then:
 before changing anything there or in a view that saves data. To give a
 dashboard a database, follow the `add-database` skill.
 
+**Calling HYROS in the background** (a cron job, a webhook, any server work
+with nobody on the dashboard) cannot authenticate: the page's token exists only
+while the page is open and never reaches the server. When the user asks for
+that, say so and suggest a flow with a HYROS API key of the account instead:
+the user pastes it in the dashboard, the server keeps it encrypted in the
+database and calls HYROS with the `API-Key` header. Suggest a key with read
+permissions only, never ask for it in the chat, and never put it in the page,
+the code or a log.
+
 ## Read order
 
 1. `VIEWS.md`: the view contract (folder layout, the `view` object, `ctx`,
